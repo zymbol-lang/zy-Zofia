@@ -446,7 +446,7 @@ Mejoras inspiradas directamente en la experiencia de construir Zofía.
 | ~~[IDEA-Z001](#idea-z001--módulo-stdmath)~~ | stdlib | ~~`std/math`: sqrt, exp, ln, sin, cos, pow, abs en Rust~~ | 3–5 | resuelto v0.0.6 |
 | [IDEA-Z002](#idea-z002--formato-de-punto-flotante-en-) | sintaxis | `>>` con control de decimales: `>> x :#4f` | 1 | **cubierta** por formas que ya existen — verificado 2026-10-21 en los 3 motores: `#.4\|x\|` → `0.3333`, `#^.2\|x\|` → `3.33e-1`, `#.0\|x\|` → `0`. La sintaxis `:#Nf` no se adoptó |
 | ~~[IDEA-Z003](#idea-z003--map-funcional-sobre-listas)~~ | operadores | ~~`lista $@ fn` — map funcional~~ | 1 | descartado |
-| [IDEA-Z004](#idea-z004--input-tipado-con-restricciones) | sintaxis | `<< :###4` — restricción de tipo y longitud en el operador de lectura | cualquiera | propuesto |
+| [IDEA-Z004](#idea-z004--input-tipado-con-restricciones) | sintaxis | ~~`<< :###4` — restricción de tipo y longitud en el operador de lectura~~ | cualquiera | **resuelto v0.0.7** con otra grafía, `<< ###(4) "…" n`; el `+` no se adoptó (D-26, 2026-12-25) |
 
 ---
 
@@ -513,7 +513,9 @@ Mejoras inspiradas directamente en la experiencia de construir Zofía.
 - **Coherencia:** Usa `###` (entero), `##.` (decimal), `##"` (texto) — notación
   ya establecida en Zymbol para tipos. El `+` para positivo. El número final para
   longitud máxima. Sin letras de idioma.
-- **Estado:** propuesto para Zymbol v0.0.7
+- **Estado:** **resuelto en la v0.0.7** con otra grafía, comprobado el 2026-12-25 en los cuatro motores:
+  `<< ###(2) "Capas: " n`, `<< ##.(5,2) "Tasa: " t`, `<< ##"(30) "Etiqueta: " e`. Lo que no cabe se vuelve a preguntar,
+  con el motivo. El `+` de «positivo» no se adoptó (v0.0.13, D-26): es un límite entre muchos, y un `?` dice cualquiera.
 
 ---
 
@@ -539,7 +541,7 @@ Los GAPs e IDEAs de Zofía, agrupados por área de cambio en el lenguaje:
 | `std/random` | GAP-Z003 | ✅ resuelto v0.0.6 |
 | Formato numérico en `>>` | ~~GAP-Z004~~, ~~IDEA-Z002~~ | ✅ cubierto — `#.N\|x\|` y `#^.N\|x\|` (verificado 2026-10-21) |
 | Operadores de colección | ~~IDEA-Z003~~ (`$@` map) | descartado — `$>` ya cubre |
-| Input tipado | IDEA-Z004 | propuesto v0.0.7 |
+| Input tipado | IDEA-Z004 | ✅ resuelto v0.0.7 — `<< ###(4) "…" n` |
 | `$~` deep update canónico | GAP-Z006 | ✅ resuelto v0.0.6 — `arr[i>j]$~ val` |
 | `$~` para tuplas nombradas | GAP-Z007 | ✅ resuelto v0.0.6 — por posición y por nombre |
 | Inferencia numérica polimórfica | GAP-Z008 | ✅ resuelto v0.0.6 — `Numeric → Float` default |
