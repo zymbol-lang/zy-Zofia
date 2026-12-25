@@ -89,7 +89,7 @@
         // config: (num_cabezas, dim_modelo, pesos_q, pesos_k, pesos_v, pesos_o)
         nh      = config.num_cabezas
         dm      = config.dim_modelo
-        dim_cab = dm / nh
+        dim_cab = dm /! nh
 
         // Proyectar entradas a la dimensión completa del modelo (sin sesgo en proyecciones QKV)
         Q_full = _ten::producto_matricial(Q, config.pesos_q)

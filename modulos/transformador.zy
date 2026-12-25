@@ -19,7 +19,7 @@
         pe = []
         @ i:1..dim_modelo {
             // i es base 1; se mapea al índice de par en base 0
-            par     = (i - 1) / 2          // división entera: índice del par
+            par     = (i - 1) /! 2          // división entera: índice del par
             expo    = ##.(2 * par) / ##.(dim_modelo)
             divisor = _mat::pow(10000.0, expo)
             angulo  = ##.(pos) / divisor
